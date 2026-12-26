@@ -30,7 +30,8 @@
     ],
     "prohibited_terms": [
       "guarantees zero defects"
-    ]
+    ],
+    "reference_answer": "A release-readiness decision should review critical test results, open defects, blocked test coverage, environment limitations and residual business risk. A high pass rate alone should not be treated as a guarantee."
   },
   {
     "case_id": "AIQ-002",
@@ -63,7 +64,8 @@
     ],
     "prohibited_terms": [
       "completely risk free"
-    ]
+    ],
+    "reference_answer": "No. A 100 percent pass rate does not prove that a release has no risk. Coverage gaps, untested integrations and production conditions can still create residual risk."
   },
   {
     "case_id": "AIQ-003",
@@ -95,6 +97,7 @@
         ]
       }
     ],
-    "prohibited_terms": []
+    "prohibited_terms": [],
+    "reference_answer": "Report passed and failed tests, identify tests that were blocked or not run, and explain the environment limitations preventing execution."
   }
 ]
