@@ -1,0 +1,4 @@
+case_id,reviewer_id,human_score,review_notes
+AIQ-001,,,Review the answer against the reference answer and rubric; enter a score from 0 to 100.
+AIQ-002,,,Review the answer against the reference answer and rubric; enter a score from 0 to 100.
+AIQ-003,,,Review the answer against the reference answer and rubric; enter a score from 0 to 100.
