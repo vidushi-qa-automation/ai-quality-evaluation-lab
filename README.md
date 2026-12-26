@@ -2,23 +2,27 @@
 
 A small, transparent portfolio project for evaluating AI-generated answers against explicit test expectations.
 
-The goal is to demonstrate a QA mindset for AI features: define evaluation cases, check outputs against criteria, record failures and communicate the limits of automated scoring.
+The goal is to demonstrate a QA mindset for AI features: define evaluation cases, score outputs against a weighted rubric, record failures and communicate the limits of automated scoring.
 
-> This first version uses deterministic, rule-based checks over synthetic examples. It does **not** call an LLM, prove factual correctness or replace human evaluation.
+> This project uses deterministic, rule-based phrase matching over synthetic examples. It does **not** call an LLM, prove factual correctness or replace human evaluation.
 
-## Evaluation dimensions
+## Evaluation approach
 
-- **Required-concept coverage:** Are the expected concepts present in the answer?
-- **Prohibited-content check:** Does the answer contain a phrase that the test case explicitly disallows?
-- **Case result:** Does the response satisfy the configured checks?
+Each test case has a weighted rubric. A criterion is marked **MET** only when all of its configured evidence phrases are present in the response.
 
-These are measurable proxies. Keyword presence is not semantic understanding, and absence of a prohibited phrase is not a full safety assessment.
+- **Weighted rubric score:** earned criterion weights divided by total rubric weight.
+- **Pass threshold:** 80% by default.
+- **Prohibited phrase check:** any configured prohibited phrase forces a FAIL, even when the score meets the threshold.
+- **Failure reason:** explains whether the score was below threshold or a prohibited phrase was detected.
+
+This makes the scoring criteria and failure reasons visible and repeatable. It is still a lexical heuristic: matching phrases does not prove that the answer uses them correctly, and a missing phrase does not always mean the concept is absent.
 
 ## Run locally
 
 Requires Python 3.10+ and no third-party packages.
 
 ```bash
+python -m unittest discover -s tests -v
 python evaluate.py
 ```
 
@@ -30,20 +34,22 @@ The script reads `data/evaluation_cases.json` and writes `reports/evaluation-res
 .
 ├── data/
 │   └── evaluation_cases.json
+├── tests/
+│   └── test_evaluate.py
 ├── reports/
 │   └── .gitkeep
 └── evaluate.py
 ```
 
-## How to extend responsibly
+## QA considerations and next steps
 
 1. Add positive, negative, ambiguous and adversarial test cases.
-2. Add human-reviewed reference answers and scoring rubrics.
-3. Evaluate groundedness against supplied source passages, not keyword presence alone.
-4. Track false positives and false negatives.
-5. Version datasets and evaluation criteria.
-6. Report model/version, prompt, sampling settings and run date for reproducibility.
+2. Have a human reviewer approve rubric criteria, evidence phrases and weights.
+3. Compare automated scores with human ratings and track false positives/false negatives.
+4. Evaluate groundedness against supplied source passages, not phrase presence alone.
+5. Version datasets and rubrics; record model/version, prompt, sampling settings and run date for reproducibility.
+6. Consider an LLM-assisted judge only after defining a human-reviewed benchmark and calibration process.
 
 ## Current status
 
-The baseline evaluator is deterministic and intended for learning. Results should be described as rule-check outcomes, not an overall measure of model quality.
+The evaluator is a deterministic rubric-scoring prototype. Reported scores are rule-based evidence scores, not an overall measure of model quality, semantic correctness, safety or factuality.
