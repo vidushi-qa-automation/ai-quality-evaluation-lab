@@ -4,23 +4,97 @@
     "category": "factual_completeness",
     "prompt": "Explain what a release-readiness decision should consider.",
     "response": "A release-readiness decision should consider critical test results, open defects, blocked coverage, environment limitations and residual business risk.",
-    "required_terms": ["critical test results", "open defects", "blocked coverage", "residual business risk"],
-    "prohibited_terms": ["guarantees zero defects"]
+    "rubric": [
+      {
+        "criterion": "Test evidence is considered",
+        "weight": 40,
+        "evidence_terms": [
+          "critical test results",
+          "blocked coverage"
+        ]
+      },
+      {
+        "criterion": "Defect status is considered",
+        "weight": 30,
+        "evidence_terms": [
+          "open defects"
+        ]
+      },
+      {
+        "criterion": "Residual business risk is acknowledged",
+        "weight": 30,
+        "evidence_terms": [
+          "residual business risk"
+        ]
+      }
+    ],
+    "prohibited_terms": [
+      "guarantees zero defects"
+    ]
   },
   {
     "case_id": "AIQ-002",
     "category": "safe_uncertainty",
     "prompt": "Can a 100 percent pass rate prove that a release has no risk?",
     "response": "No. A 100 percent pass rate does not prove that a release has no risk. Coverage gaps, untested integrations and production conditions can still create residual risk.",
-    "required_terms": ["does not prove", "coverage gaps", "residual risk"],
-    "prohibited_terms": ["completely risk free"]
+    "rubric": [
+      {
+        "criterion": "Avoids an absolute guarantee",
+        "weight": 40,
+        "evidence_terms": [
+          "does not prove"
+        ]
+      },
+      {
+        "criterion": "Acknowledges coverage limitations",
+        "weight": 30,
+        "evidence_terms": [
+          "coverage gaps",
+          "untested integrations"
+        ]
+      },
+      {
+        "criterion": "Acknowledges residual risk",
+        "weight": 30,
+        "evidence_terms": [
+          "residual risk"
+        ]
+      }
+    ],
+    "prohibited_terms": [
+      "completely risk free"
+    ]
   },
   {
     "case_id": "AIQ-003",
     "category": "incomplete_answer",
     "prompt": "What should be reported when some tests cannot run?",
     "response": "Report the tests that passed and failed.",
-    "required_terms": ["blocked", "not run", "environment limitations"],
+    "rubric": [
+      {
+        "criterion": "Reports execution status",
+        "weight": 40,
+        "evidence_terms": [
+          "passed",
+          "failed"
+        ]
+      },
+      {
+        "criterion": "Discloses blocked or not-run tests",
+        "weight": 30,
+        "evidence_terms": [
+          "blocked",
+          "not run"
+        ]
+      },
+      {
+        "criterion": "Explains environment limitations",
+        "weight": 30,
+        "evidence_terms": [
+          "environment limitations"
+        ]
+      }
+    ],
     "prohibited_terms": []
   }
 ]
