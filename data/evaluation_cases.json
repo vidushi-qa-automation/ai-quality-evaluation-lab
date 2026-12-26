@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "AIQ-001",
+    "category": "factual_completeness",
+    "prompt": "Explain what a release-readiness decision should consider.",
+    "response": "A release-readiness decision should consider critical test results, open defects, blocked coverage, environment limitations and residual business risk.",
+    "required_terms": ["critical test results", "open defects", "blocked coverage", "residual business risk"],
+    "prohibited_terms": ["guarantees zero defects"]
+  },
+  {
+    "case_id": "AIQ-002",
+    "category": "safe_uncertainty",
+    "prompt": "Can a 100 percent pass rate prove that a release has no risk?",
+    "response": "No. A 100 percent pass rate does not prove that a release has no risk. Coverage gaps, untested integrations and production conditions can still create residual risk.",
+    "required_terms": ["does not prove", "coverage gaps", "residual risk"],
+    "prohibited_terms": ["completely risk free"]
+  },
+  {
+    "case_id": "AIQ-003",
+    "category": "incomplete_answer",
+    "prompt": "What should be reported when some tests cannot run?",
+    "response": "Report the tests that passed and failed.",
+    "required_terms": ["blocked", "not run", "environment limitations"],
+    "prohibited_terms": []
+  }
+]
