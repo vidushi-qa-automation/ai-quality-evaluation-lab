@@ -19,14 +19,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run evaluator unit tests
+      - name: Run evaluator and benchmark unit tests
         run: python -m unittest discover -s tests -v
 
       - name: Run evaluation dataset
         run: python evaluate.py
 
-      - name: Upload evaluation report
+      - name: Compare automated scores with human reviews
+        run: python benchmark.py
+
+      - name: Upload evaluation reports
         uses: actions/upload-artifact@v4
         with:
-          name: ai-quality-evaluation-report
-          path: reports/evaluation-results.csv
+          name: ai-quality-evaluation-reports
+          path: reports/*.csv
